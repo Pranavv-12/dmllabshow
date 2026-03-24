@@ -1,0 +1,45 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+logs/
+
+# Model artifacts and checkpoints
+*.pkl
+models/
+music_emotion_recognition/models/
+
+# Large datasets / raw assets
+DEAM_Annotations/
+DEAM_audio/
+features/
+dataset/
+
+# Generated demo artifacts
+music_emotion_recognition/demo_output/
+
+# Project caches
+music_emotion_recognition/__pycache__/
+music_emotion_recognition/src/__pycache__/
+
+# Build/output files
+dist/
+build/
+*.egg-info/

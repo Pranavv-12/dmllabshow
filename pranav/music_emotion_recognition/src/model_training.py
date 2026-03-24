@@ -11,7 +11,7 @@ import joblib
 
 def load_data():
     # Hard-coded path to your combined dynamic audio CSV
-    data_path = r"E:\DM LAB Proj\music_emotion_recognition\data\processed_data\combined_dynamic_audio.csv"
+    data_path = os.path.join(os.path.dirname(__file__), "../data/processed_data/combined_dynamic_audio.csv")
     if not os.path.exists(data_path):
         raise FileNotFoundError(f"Combined CSV not found at: {data_path}")
     df = pd.read_csv(data_path)
@@ -93,7 +93,7 @@ def train_random_forest(X_train, y_train, X_test, y_test, models_dir):
 
 def main():
     # Create models directory if it doesn't exist
-    models_dir = r"E:\DM LAB Proj\music_emotion_recognition\models"
+    models_dir = os.path.join(os.path.dirname(__file__), "../models")
     os.makedirs(models_dir, exist_ok=True)
 
     print("[INFO] Loading and preparing data...")
