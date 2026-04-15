@@ -1,0 +1,10 @@
+librosa
+soundfile
+joblib
+pandas
+matplotlib
+scipy
+scikit-learn
+fastapi
+uvicorn
+python-multipart

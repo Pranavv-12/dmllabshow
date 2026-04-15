@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musical Emotion Recognition</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for visualizations (optional if we just display the images) -->
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <span class="emoji">🎶</span>
+                <h1>Music Emotion <span class="gradient-text">AI</span></h1>
+            </div>
+            <p class="subtitle">Extract emotions from your audio and hear it transformed.</p>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="main-layout">
+            
+            <!-- Left Column: Upload & Player -->
+            <section class="left-panel">
+                <!-- Upload Container -->
+                <div class="card glass-card upload-section" id="upload-box">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Upload Audio File</h3>
+                    <p>Drag & drop or click to select</p>
+                    <p class="file-limits">Supports: .wav, .mp3, .m4a, .flac</p>
+                    <input type="file" id="audio-input" accept="audio/*" hidden>
+                    <button class="primary-btn mt-4" onclick="document.getElementById('audio-input').click()">Browse Files</button>
+                    
+                    <!-- Loading state -->
+                    <div class="loader-container hidden" id="loader">
+                        <div class="spinner"></div>
+                        <p class="loading-text">Analyzing emotions...</p>
+                        <p class="loading-sub">This may take a moment</p>
+                    </div>
+                </div>
+
+                <!-- Overall Results Overview -->
+                <div class="card glass-card results-overview hidden" id="results-overview">
+                    <h2 class="card-title">Overall Profile</h2>
+                    <div class="emotion-badge" id="emotion-label">Excited/Happy 😊</div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-label">Avg Arousal</span>
+                            <span class="metric-value arousal-val" id="avg-arousal">0.00</span>
+                            <div class="progress-bar"><div class="progress-fill arousal-fill" id="arousal-bar"></div></div>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Avg Valence</span>
+                            <span class="metric-value valence-val" id="avg-valence">0.00</span>
+                            <div class="progress-bar"><div class="progress-fill valence-fill" id="valence-bar"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Players -->
+                <div class="card glass-card audio-players hidden" id="audio-players">
+                    <h2 class="card-title">Transformed Audio</h2>
+                    
+                    <div class="player-item">
+                        <div class="player-info">
+                            <span class="player-label">Original Track</span>
+                        </div>
+                        <audio controls class="custom-audio" id="audio-original"></audio>
+                    </div>
+                    
+                    <div class="player-item highlight-border">
+                        <div class="player-info">
+                            <span class="player-label">Emotion Amplified</span>
+                            <span class="badge badge-primary">Enhanced</span>
+                        </div>
+                        <audio controls class="custom-audio" id="audio-amplified"></audio>
+                    </div>
+                    
+                    <div class="player-item secondary-border">
+                        <div class="player-info">
+                            <span class="player-label">Emotion Inverted</span>
+                            <span class="badge badge-secondary">Opposite</span>
+                        </div>
+                        <audio controls class="custom-audio" id="audio-inverted"></audio>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Visualizations & Segments -->
+            <section class="right-panel hidden" id="right-panel">
+                
+                <!-- Visualizations Gallery -->
+                <div class="card glass-card visualizations-card">
+                    <div class="section-header">
+                        <h2 class="card-title">Visualizations</h2>
+                        <div class="view-toggles">
+                            <button class="toggle-btn active" data-target="plot-timeseries">Time Series</button>
+                            <button class="toggle-btn" data-target="plot-scatter">Space Scatter</button>
+                        </div>
+                    </div>
+                    
+                    <div class="plot-container">
+                        <img src="" alt="Time Series Plot" id="plot-timeseries" class="plot-image active-plot">
+                        <img src="" alt="Scatter Plot" id="plot-scatter" class="plot-image">
+                    </div>
+                </div>
+
+                <!-- Segments Table -->
+                <div class="card glass-card segments-card">
+                    <h2 class="card-title">Segment Analysis (10s chunks)</h2>
+                    <div class="table-container">
+                        <table class="segments-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Time</th>
+                                    <th>Arousal</th>
+                                    <th>Valence</th>
+                                    <th>Emotion</th>
+                                </tr>
+                            </thead>
+                            <tbody id="segments-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+        
+        <footer>
+            <p>Built with 💖 by DeepMind Artificial Intelligence</p>
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

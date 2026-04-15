@@ -535,6 +535,17 @@ def demo(audio_file, output_dir=None):
     
     print("Try playing all three files to hear the difference! 🎧\n")
 
+    return {
+        "base_name": Path(audio_file).stem,
+        "avg_arousal": float(avg_arousal),
+        "avg_valence": float(avg_valence),
+        "overall_emotion": overall_emotion,
+        "amplified_strength": amplified_best['strength'],
+        "inverted_strength": inverted_best['strength'],
+        "segments": segment_rows,
+        "output_dir": str(output_dir)
+    }
+
 if __name__ == "__main__":
     # Check if audio file is provided as argument
     if len(sys.argv) > 1:
